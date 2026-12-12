@@ -1,0 +1,2 @@
+# Keep the application log private (Apache 2.4+)
+Require all denied

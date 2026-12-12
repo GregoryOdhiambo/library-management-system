@@ -1,0 +1,125 @@
+/* ---- Week 1 base styles ---- */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #f4f4f4;
+}
+
+.container {
+    width: 80%;
+    max-width: 900px;
+    margin: 40px auto;
+    background: white;
+    padding: 24px;
+    border: 1px solid #ddd;
+}
+
+h1, h2 {
+    margin-top: 0;
+}
+
+/* ---- Extended edition ---- */
+:root {
+    --shelf: #24453a;      /* library green */
+    --shelf-light: #e6efe9;
+    --brass: #9a7425;
+    --ink: #1d2320;
+    --late: #a33a2b;
+    --late-light: #f8e7e3;
+    --rule: #d8dcd9;
+}
+
+body { color: var(--ink); line-height: 1.5; }
+h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; color: var(--shelf); }
+h1 { font-size: 2rem; margin-bottom: 8px; }
+a { color: var(--shelf); }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+    outline: 3px solid var(--brass);
+    outline-offset: 2px;
+}
+
+.staff-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+    padding: 8px;
+    background: var(--shelf);
+}
+.staff-nav a { color: #fff; text-decoration: none; padding: 2px 8px; }
+.staff-nav a:hover { text-decoration: underline; }
+.session { font-size: 0.9rem; margin: 8px 0 0; }
+
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid var(--rule); padding: 8px; text-align: left; vertical-align: top; }
+th { background: var(--shelf-light); }
+.table-wrap { overflow-x: auto; }
+.num { text-align: right; white-space: nowrap; }
+
+.badge { display: inline-block; padding: 1px 8px; font-size: 0.85rem; border-radius: 3px; white-space: nowrap; }
+.badge-ok { background: var(--shelf-light); color: var(--shelf); }
+.badge-late { background: var(--late-light); color: var(--late); font-weight: bold; }
+.badge-muted { background: #eee; color: #555; }
+
+.flash { padding: 10px 12px; border-left: 5px solid var(--shelf); background: var(--shelf-light); }
+.flash-error { border-color: var(--late); background: var(--late-light); }
+
+.errors { color: var(--late); }
+
+form.inline { display: inline; margin: 0; }
+label { display: block; margin-bottom: 10px; }
+input[type=text], input[type=email], input[type=password], input[type=search], input[type=number], select {
+    padding: 6px;
+    border: 1px solid #aaa;
+    font: inherit;
+    max-width: 100%;
+}
+button, .button {
+    display: inline-block;
+    padding: 6px 14px;
+    background: var(--shelf);
+    color: #fff;
+    border: 0;
+    font: inherit;
+    cursor: pointer;
+    text-decoration: none;
+}
+button.secondary { background: #fff; color: var(--shelf); border: 1px solid var(--shelf); }
+button.danger { background: var(--late); }
+
+.filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; margin-bottom: 8px; }
+.filters label { margin: 0; }
+
+/* Dashboard: figures set like a library ledger */
+.ledger { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0; border-top: 3px double var(--shelf); border-bottom: 3px double var(--shelf); margin: 16px 0; }
+.ledger div { padding: 12px; border-right: 1px solid var(--rule); }
+.ledger strong { display: block; font-family: Georgia, serif; font-size: 2rem; color: var(--shelf); }
+.ledger .late strong { color: var(--late); }
+
+.bars { list-style: none; padding: 0; }
+.bars li { margin-bottom: 8px; }
+.bar { height: 14px; background: var(--shelf-light); }
+.bar span { display: block; height: 100%; background: var(--brass); }
+
+.pagination { display: flex; gap: 6px; margin: 12px 0; }
+.pagination a, .pagination span { padding: 2px 10px; border: 1px solid var(--rule); text-decoration: none; }
+.pagination .current { background: var(--shelf); color: #fff; border-color: var(--shelf); }
+
+@media (max-width: 640px) {
+    .container { width: auto; margin: 0; padding: 16px; border: 0; }
+}
+
+/* Login and registration */
+.container-narrow { max-width: 420px; }
+.container-narrow input[type=text],
+.container-narrow input[type=email],
+.container-narrow input[type=password] { width: 100%; box-sizing: border-box; }
+.container-narrow button { width: 100%; padding: 10px; }
+.auth-links { margin-top: 16px; }
+
+/* Branding */
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; margin-bottom: 10px; }
+.brand span { font-family: Georgia, "Times New Roman", serif; font-size: 1.7rem; font-weight: bold; color: var(--shelf); line-height: 1.2; }
+.container-narrow .brand { flex-direction: column; text-align: center; }
+.container-narrow .brand span { font-size: 1.4rem; }
+.muted { color: #666; font-size: 0.9rem; }
